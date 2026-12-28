@@ -34,18 +34,6 @@ fn void get_beg_yx(Window* win, int* y, int* x) @inline { *y = getbegy(win); *x 
 fn void get_par_yx(Window* win, int* y, int* x) @inline { *y = getpary(win); *x = getparx(win); }
 
 // 3. Auto-generated mvw* and mv* wrappers
-fn int mvwaddstr(Window* win, int y, int x, char* arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return waddstr(win, arg1);
-}
-
-fn int mvwinstr(Window* win, int y, int x, char* arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winstr(win, arg1);
-}
-
 fn int mvwsetscrreg(Window* win, int y, int x, int arg1, int arg2) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -56,18 +44,6 @@ fn int mvsetscrreg(int y, int x, int arg1, int arg2) @inline
 {
     if (move(y, x) == ERR) return ERR;
     return setscrreg(arg1, arg2);
-}
-
-fn int mvwinsstr(Window* win, int y, int x, char* arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winsstr(win, arg1);
-}
-
-fn int mvwinsnstr(Window* win, int y, int x, char* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winsnstr(win, arg1, arg2);
 }
 
 fn int mvwattron(Window* win, int y, int x, int arg1) @inline
@@ -106,12 +82,6 @@ fn int mvwtouchln(Window* win, int y, int x, int arg1, int arg2, int arg3) @inli
     return wtouchln(win, arg1, arg2, arg3);
 }
 
-fn int mvwinchstr(Window* win, int y, int x, Chtype* arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winchstr(win, arg1);
-}
-
 fn int mvwecho_wchar(Window* win, int y, int x, void* arg1) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -122,18 +92,6 @@ fn int mvecho_wchar(int y, int x, void* arg1) @inline
 {
     if (move(y, x) == ERR) return ERR;
     return echo_wchar(arg1);
-}
-
-fn int mvwgetnstr(Window* win, int y, int x, char* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return wgetnstr(win, arg1, arg2);
-}
-
-fn int mvwaddch(Window* win, int y, int x, Chtype arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return waddch(win, arg1);
 }
 
 fn int mvwredrawln(Window* win, int y, int x, int arg1, int arg2) @inline
@@ -164,12 +122,6 @@ fn int mvstandend(int y, int x) @inline
 {
     if (move(y, x) == ERR) return ERR;
     return standend();
-}
-
-fn int mvwhline_set(Window* win, int y, int x, void* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return whline_set(win, arg1, arg2);
 }
 
 fn int mvwbkgd(Window* win, int y, int x, Chtype arg1) @inline
@@ -232,12 +184,6 @@ fn int mverase(int y, int x) @inline
     return erase();
 }
 
-fn int mvwvline_set(Window* win, int y, int x, void* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return wvline_set(win, arg1, arg2);
-}
-
 fn int mvwclear(Window* win, int y, int x) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -256,18 +202,6 @@ fn int mvwnoutrefresh(Window* win, int y, int x) @inline
     return wnoutrefresh(win);
 }
 
-fn int mvwdelch(Window* win, int y, int x) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return wdelch(win);
-}
-
-fn int mvwinsch(Window* win, int y, int x, Chtype arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winsch(win, arg1);
-}
-
 fn int mvwgetdelay(Window* win, int y, int x) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -284,12 +218,6 @@ fn int mvborder_set(int y, int x, void* arg1, void* arg2, void* arg3, void* arg4
 {
     if (move(y, x) == ERR) return ERR;
     return border_set(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
-}
-
-fn int mvwgetstr(Window* win, int y, int x, char* arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return wgetstr(win, arg1);
 }
 
 fn int mvwgetscrreg(Window* win, int y, int x, int* arg1, int* arg2) @inline
@@ -320,24 +248,6 @@ fn int mvclrtobot(int y, int x) @inline
 {
     if (move(y, x) == ERR) return ERR;
     return clrtobot();
-}
-
-fn int mvwaddchstr(Window* win, int y, int x, Chtype* arg1) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return waddchstr(win, arg1);
-}
-
-fn int mvwaddnstr(Window* win, int y, int x, char* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return waddnstr(win, arg1, arg2);
-}
-
-fn int mvwaddchnstr(Window* win, int y, int x, Chtype* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return waddchnstr(win, arg1, arg2);
 }
 
 fn int mvwrefresh(Window* win, int y, int x) @inline
@@ -388,12 +298,6 @@ fn int mvdeleteln(int y, int x) @inline
     return deleteln();
 }
 
-fn Chtype mvwinch(Window* win, int y, int x) @inline
-{
-    if (wmove(win, y, x) == ERR) return (Chtype)ERR;
-    return winch(win);
-}
-
 fn int mvwattroff(Window* win, int y, int x, int arg1) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -406,12 +310,6 @@ fn int mvattroff(int y, int x, int arg1) @inline
     return attroff(arg1);
 }
 
-fn int mvwgetch(Window* win, int y, int x) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return wgetch(win);
-}
-
 fn int mvwattr_get(Window* win, int y, int x, AttrT* arg1, short* arg2, void* arg3) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -422,24 +320,6 @@ fn int mvattr_get(int y, int x, AttrT* arg1, short* arg2, void* arg3) @inline
 {
     if (move(y, x) == ERR) return ERR;
     return attr_get(arg1, arg2, arg3);
-}
-
-fn int mvwhline(Window* win, int y, int x, Chtype arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return whline(win, arg1, arg2);
-}
-
-fn int mvwinchnstr(Window* win, int y, int x, Chtype* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winchnstr(win, arg1, arg2);
-}
-
-fn int mvwinnstr(Window* win, int y, int x, char* arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return winnstr(win, arg1, arg2);
 }
 
 fn int mvwbkgrnd(Window* win, int y, int x, void* arg1) @inline
@@ -514,12 +394,6 @@ fn int mvattr_off(int y, int x, AttrT arg1, void* arg2) @inline
     return attr_off(arg1, arg2);
 }
 
-fn int mvwvline(Window* win, int y, int x, Chtype arg1, int arg2) @inline
-{
-    if (wmove(win, y, x) == ERR) return ERR;
-    return wvline(win, arg1, arg2);
-}
-
 fn int mvwborder(Window* win, int y, int x, Chtype arg1, Chtype arg2, Chtype arg3, Chtype arg4, Chtype arg5, Chtype arg6, Chtype arg7, Chtype arg8) @inline
 {
     if (wmove(win, y, x) == ERR) return ERR;
@@ -567,6 +441,7 @@ extern fn int Window.scanw(Window* self, char* fmt, ...) @cname("wscanw");
 extern fn int Window.mvscanw(Window* self, int y, int x, char* fmt, ...) @cname("mvwscanw");
 
 fn int Window.pecho_wchar(Window* self, void* arg1) @inline => pecho_wchar(self, arg1);
+fn int Window.mvwaddchnstr(Window* self, int arg1, int arg2, Chtype* arg3, int arg4) @inline => mvwaddchnstr(self, arg1, arg2, arg3, arg4);
 fn int Window.addstr(Window* self, char* arg1) @inline => waddstr(self, arg1);
 fn int Window.mvaddstr(Window* self, int y, int x, char* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return waddstr(self, arg1); }
 fn int Window.instr(Window* self, char* arg1) @inline => winstr(self, arg1);
@@ -607,6 +482,7 @@ fn int Window.untouchwin(Window* self) @inline => untouchwin(self);
 fn void Window.wsyncdown(Window* self) @inline => wsyncdown(self);
 fn int Window.getnstr(Window* self, char* arg1, int arg2) @inline => wgetnstr(self, arg1, arg2);
 fn int Window.mvgetnstr(Window* self, int y, int x, char* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return wgetnstr(self, arg1, arg2); }
+fn int Window.mvwgetstr(Window* self, int arg1, int arg2, char* arg3) @inline => mvwgetstr(self, arg1, arg2, arg3);
 fn int Window.touchline(Window* self, int arg1, int arg2) @inline => touchline(self, arg1, arg2);
 fn int Window.getattrs(Window* self) @inline => getattrs(self);
 fn int Window.mvwchgat(Window* self, int arg1, int arg2, int arg3, AttrT arg4, short arg5, void* arg6) @inline => mvwchgat(self, arg1, arg2, arg3, arg4, arg5, arg6);
@@ -614,6 +490,7 @@ fn int Window.addch(Window* self, Chtype arg1) @inline => waddch(self, arg1);
 fn int Window.mvaddch(Window* self, int y, int x, Chtype arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return waddch(self, arg1); }
 fn int Window.mvwget_wstr(Window* self, int arg1, int arg2, uint* arg3) @inline => mvwget_wstr(self, arg1, arg2, arg3);
 fn int Window.redrawwin(Window* self) @inline => redrawwin(self);
+fn int Window.mvwinchstr(Window* self, int arg1, int arg2, Chtype* arg3) @inline => mvwinchstr(self, arg1, arg2, arg3);
 fn int Window.wredrawln(Window* self, int arg1, int arg2) @inline => wredrawln(self, arg1, arg2);
 fn int Window.mvwredrawln(Window* self, int y, int x, int arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return wredrawln(self, arg1, arg2); }
 fn int Window.intrflush(Window* self, bool arg1) @inline => intrflush(self, arg1);
@@ -628,6 +505,7 @@ fn int Window.syncok(Window* self, bool arg1) @inline => syncok(self, arg1);
 fn int Window.mvwaddwstr(Window* self, int arg1, int arg2, int* arg3) @inline => mvwaddwstr(self, arg1, arg2, arg3);
 fn int Window.hline_set(Window* self, void* arg1, int arg2) @inline => whline_set(self, arg1, arg2);
 fn int Window.mvhline_set(Window* self, int y, int x, void* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return whline_set(self, arg1, arg2); }
+fn int Window.mvwaddch(Window* self, int arg1, int arg2, Chtype arg3) @inline => mvwaddch(self, arg1, arg2, arg3);
 fn bool Window.is_syncok(Window* self) @inline => is_syncok(self);
 fn int Window.bkgd(Window* self, Chtype arg1) @inline => wbkgd(self, arg1);
 fn int Window.mvbkgd(Window* self, int y, int x, Chtype arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wbkgd(self, arg1); }
@@ -635,6 +513,7 @@ fn int Window.prefresh(Window* self, int arg1, int arg2, int arg3, int arg4, int
 fn int Window.overwrite(Window* self, Window* arg1) @inline => overwrite(self, arg1);
 fn void Window.idcok(Window* self, bool arg1) @inline => idcok(self, arg1);
 fn int Window.copywin(Window* self, Window* arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8) @inline => copywin(self, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+fn int Window.mvwaddstr(Window* self, int arg1, int arg2, char* arg3) @inline => mvwaddstr(self, arg1, arg2, arg3);
 fn int Window.attr_set(Window* self, AttrT arg1, short arg2, void* arg3) @inline => wattr_set(self, arg1, arg2, arg3);
 fn int Window.mvattr_set(Window* self, int y, int x, AttrT arg1, short arg2, void* arg3) @inline { if (wmove(self, y, x) == ERR) return ERR; return wattr_set(self, arg1, arg2, arg3); }
 fn void Window.timeout(Window* self, int arg1) @inline => wtimeout(self, arg1);
@@ -642,6 +521,8 @@ fn Window* Window.subwin(Window* self, int arg1, int arg2, int arg3, int arg4) @
 fn bool Window.is_notimeout(Window* self) @inline => is_notimeout(self);
 fn int Window.get_wch(Window* self, uint* arg1) @inline => wget_wch(self, arg1);
 fn int Window.mvget_wch(Window* self, int y, int x, uint* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wget_wch(self, arg1); }
+fn int Window.mvwin(Window* self, int arg1, int arg2) @inline => mvwin(self, arg1, arg2);
+fn int Window.mvwinsch(Window* self, int arg1, int arg2, Chtype arg3) @inline => mvwinsch(self, arg1, arg2, arg3);
 fn int Window.getbegx(Window* self) @inline => getbegx(self);
 fn int Window.clrtoeol(Window* self) @inline => wclrtoeol(self);
 fn int Window.mvclrtoeol(Window* self, int y, int x) @inline { if (wmove(self, y, x) == ERR) return ERR; return wclrtoeol(self); }
@@ -649,6 +530,7 @@ fn bool Window.is_nodelay(Window* self) @inline => is_nodelay(self);
 fn int Window.mvderwin(Window* self, int arg1, int arg2) @inline => mvderwin(self, arg1, arg2);
 fn int Window.add_wchnstr(Window* self, void* arg1, int arg2) @inline => wadd_wchnstr(self, arg1, arg2);
 fn int Window.mvadd_wchnstr(Window* self, int y, int x, void* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return wadd_wchnstr(self, arg1, arg2); }
+fn int Window.mvwgetch(Window* self, int arg1, int arg2) @inline => mvwgetch(self, arg1, arg2);
 fn bool Window.is_linetouched(Window* self, int arg1) @inline => is_linetouched(self, arg1);
 fn int Window.insertln(Window* self) @inline => winsertln(self);
 fn int Window.mvinsertln(Window* self, int y, int x) @inline { if (wmove(self, y, x) == ERR) return ERR; return winsertln(self); }
@@ -657,6 +539,8 @@ fn int Window.box_set(Window* self, void* arg1, void* arg2) @inline => box_set(s
 fn int Window.erase(Window* self) @inline => werase(self);
 fn int Window.mverase(Window* self, int y, int x) @inline { if (wmove(self, y, x) == ERR) return ERR; return werase(self); }
 fn Window* Window.subpad(Window* self, int arg1, int arg2, int arg3, int arg4) @inline => subpad(self, arg1, arg2, arg3, arg4);
+fn int Window.mvwinstr(Window* self, int arg1, int arg2, char* arg3) @inline => mvwinstr(self, arg1, arg2, arg3);
+fn int Window.mvwvline(Window* self, int arg1, int arg2, Chtype arg3, int arg4) @inline => mvwvline(self, arg1, arg2, arg3, arg4);
 fn int Window.getbegy(Window* self) @inline => getbegy(self);
 fn int Window.vline_set(Window* self, void* arg1, int arg2) @inline => wvline_set(self, arg1, arg2);
 fn int Window.mvvline_set(Window* self, int y, int x, void* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return wvline_set(self, arg1, arg2); }
@@ -684,11 +568,13 @@ fn int Window.mvinsch(Window* self, int y, int x, Chtype arg1) @inline { if (wmo
 fn int Window.notimeout(Window* self, bool arg1) @inline => notimeout(self, arg1);
 fn int Window.in_wchstr(Window* self, void* arg1) @inline => win_wchstr(self, arg1);
 fn int Window.mvin_wchstr(Window* self, int y, int x, void* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return win_wchstr(self, arg1); }
+fn int Window.mvwhline_set(Window* self, int arg1, int arg2, void* arg3, int arg4) @inline => mvwhline_set(self, arg1, arg2, arg3, arg4);
 fn void Window.wcursyncup(Window* self) @inline => wcursyncup(self);
 fn int Window.wgetdelay(Window* self) @inline => wgetdelay(self);
 fn int Window.mvwgetdelay(Window* self, int y, int x) @inline { if (wmove(self, y, x) == ERR) return ERR; return wgetdelay(self); }
 fn int Window.border_set(Window* self, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7, void* arg8) @inline => wborder_set(self, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
 fn int Window.mvborder_set(Window* self, int y, int x, void* arg1, void* arg2, void* arg3, void* arg4, void* arg5, void* arg6, void* arg7, void* arg8) @inline { if (wmove(self, y, x) == ERR) return ERR; return wborder_set(self, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8); }
+fn int Window.mvwvline_set(Window* self, int arg1, int arg2, void* arg3, int arg4) @inline => mvwvline_set(self, arg1, arg2, arg3, arg4);
 fn int Window.getstr(Window* self, char* arg1) @inline => wgetstr(self, arg1);
 fn int Window.mvgetstr(Window* self, int y, int x, char* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wgetstr(self, arg1); }
 fn int Window.ins_wstr(Window* self, int* arg1) @inline => wins_wstr(self, arg1);
@@ -708,16 +594,19 @@ fn int Window.addnstr(Window* self, char* arg1, int arg2) @inline => waddnstr(se
 fn int Window.mvaddnstr(Window* self, int y, int x, char* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return waddnstr(self, arg1, arg2); }
 fn int Window.mvwinnwstr(Window* self, int arg1, int arg2, int* arg3, int arg4) @inline => mvwinnwstr(self, arg1, arg2, arg3, arg4);
 fn int Window.getcurx(Window* self) @inline => getcurx(self);
+fn int Window.mvwinchnstr(Window* self, int arg1, int arg2, Chtype* arg3, int arg4) @inline => mvwinchnstr(self, arg1, arg2, arg3, arg4);
 fn int Window.addchnstr(Window* self, Chtype* arg1, int arg2) @inline => waddchnstr(self, arg1, arg2);
 fn int Window.mvaddchnstr(Window* self, int y, int x, Chtype* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return waddchnstr(self, arg1, arg2); }
 fn int Window.mvwadd_wch(Window* self, int arg1, int arg2, void* arg3) @inline => mvwadd_wch(self, arg1, arg2, arg3);
 fn int Window.box(Window* self, Chtype arg1, Chtype arg2) @inline => box(self, arg1, arg2);
+fn int Window.mvwinsstr(Window* self, int arg1, int arg2, char* arg3) @inline => mvwinsstr(self, arg1, arg2, arg3);
 fn int Window.ins_wch(Window* self, void* arg1) @inline => wins_wch(self, arg1);
 fn int Window.mvins_wch(Window* self, int y, int x, void* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wins_wch(self, arg1); }
 fn int Window.in_wch(Window* self, void* arg1) @inline => win_wch(self, arg1);
 fn int Window.mvin_wch(Window* self, int y, int x, void* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return win_wch(self, arg1); }
 fn int Window.refresh(Window* self) @inline => wrefresh(self);
 fn int Window.mvrefresh(Window* self, int y, int x) @inline { if (wmove(self, y, x) == ERR) return ERR; return wrefresh(self); }
+fn int Window.mvwgetnstr(Window* self, int arg1, int arg2, char* arg3, int arg4) @inline => mvwgetnstr(self, arg1, arg2, arg3, arg4);
 fn int Window.overlay(Window* self, Window* arg1) @inline => overlay(self, arg1);
 fn bool Window.is_wintouched(Window* self) @inline => is_wintouched(self);
 fn int Window.color_set(Window* self, short arg1, void* arg2) @inline => wcolor_set(self, arg1, arg2);
@@ -739,19 +628,25 @@ fn bool Window.is_idcok(Window* self) @inline => is_idcok(self);
 fn bool Window.is_idlok(Window* self) @inline => is_idlok(self);
 fn int Window.innwstr(Window* self, int* arg1, int arg2) @inline => winnwstr(self, arg1, arg2);
 fn int Window.mvinnwstr(Window* self, int y, int x, int* arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return winnwstr(self, arg1, arg2); }
+fn int Window.mvwinnstr(Window* self, int arg1, int arg2, char* arg3, int arg4) @inline => mvwinnstr(self, arg1, arg2, arg3, arg4);
+fn int Window.mvwhline(Window* self, int arg1, int arg2, Chtype arg3, int arg4) @inline => mvwhline(self, arg1, arg2, arg3, arg4);
 fn int Window.attroff(Window* self, int arg1) @inline => wattroff(self, arg1);
 fn int Window.mvattroff(Window* self, int y, int x, int arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wattroff(self, arg1); }
 fn int Window.getmaxy(Window* self) @inline => getmaxy(self);
+fn int Window.mvwaddnstr(Window* self, int arg1, int arg2, char* arg3, int arg4) @inline => mvwaddnstr(self, arg1, arg2, arg3, arg4);
 fn int Window.getch(Window* self) @inline => wgetch(self);
 fn int Window.mvgetch(Window* self, int y, int x) @inline { if (wmove(self, y, x) == ERR) return ERR; return wgetch(self); }
 fn int Window.attr_get(Window* self, AttrT* arg1, short* arg2, void* arg3) @inline => wattr_get(self, arg1, arg2, arg3);
 fn int Window.mvattr_get(Window* self, int y, int x, AttrT* arg1, short* arg2, void* arg3) @inline { if (wmove(self, y, x) == ERR) return ERR; return wattr_get(self, arg1, arg2, arg3); }
+fn int Window.mvwaddchstr(Window* self, int arg1, int arg2, Chtype* arg3) @inline => mvwaddchstr(self, arg1, arg2, arg3);
+fn int Window.mvwdelch(Window* self, int arg1, int arg2) @inline => mvwdelch(self, arg1, arg2);
 fn void Window.wsyncup(Window* self) @inline => wsyncup(self);
 fn int Window.add_wchstr(Window* self, void* arg1) @inline => wadd_wchstr(self, arg1);
 fn int Window.mvadd_wchstr(Window* self, int y, int x, void* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wadd_wchstr(self, arg1); }
 fn int Window.mvwins_nwstr(Window* self, int arg1, int arg2, int* arg3, int arg4) @inline => mvwins_nwstr(self, arg1, arg2, arg3, arg4);
 fn int Window.addwstr(Window* self, int* arg1) @inline => waddwstr(self, arg1);
 fn int Window.mvaddwstr(Window* self, int y, int x, int* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return waddwstr(self, arg1); }
+fn Chtype Window.mvwinch(Window* self, int arg1, int arg2) @inline => mvwinch(self, arg1, arg2);
 fn int Window.hline(Window* self, Chtype arg1, int arg2) @inline => whline(self, arg1, arg2);
 fn int Window.mvhline(Window* self, int y, int x, Chtype arg1, int arg2) @inline { if (wmove(self, y, x) == ERR) return ERR; return whline(self, arg1, arg2); }
 fn bool Window.is_cleared(Window* self) @inline => is_cleared(self);
@@ -768,6 +663,7 @@ fn int Window.getmaxx(Window* self) @inline => getmaxx(self);
 fn bool Window.is_immedok(Window* self) @inline => is_immedok(self);
 fn int Window.getbkgrnd(Window* self, void* arg1) @inline => wgetbkgrnd(self, arg1);
 fn int Window.mvgetbkgrnd(Window* self, int y, int x, void* arg1) @inline { if (wmove(self, y, x) == ERR) return ERR; return wgetbkgrnd(self, arg1); }
+fn int Window.mvwinsnstr(Window* self, int arg1, int arg2, char* arg3, int arg4) @inline => mvwinsnstr(self, arg1, arg2, arg3, arg4);
 fn int Window.putwin(Window* self, void* arg1) @inline => putwin(self, arg1);
 fn int Window.mvwin_wchstr(Window* self, int arg1, int arg2, void* arg3) @inline => mvwin_wchstr(self, arg1, arg2, arg3);
 fn int Window.chgat(Window* self, int arg1, AttrT arg2, short arg3, void* arg4) @inline => wchgat(self, arg1, arg2, arg3, arg4);
@@ -837,8 +733,8 @@ fn void Screen.use_tioctl(Screen* self, bool arg1) @inline => use_tioctl_sp(self
 fn int Screen.define_key(Screen* self, char* arg1, int arg2) @inline => define_key_sp(self, arg1, arg2);
 fn int Screen.resetty(Screen* self) @inline => resetty_sp(self);
 fn int Screen.start_color(Screen* self) @inline => start_color_sp(self);
-fn Screen* Screen.set_term(Screen* self) @inline => set_term(self);
 fn int Screen.endwin(Screen* self) @inline => endwin_sp(self);
+fn Screen* Screen.set_term(Screen* self) @inline => set_term(self);
 fn int Screen.slk_attr_set(Screen* self, AttrT arg1, short arg2, void* arg3) @inline => slk_attr_set_sp(self, arg1, arg2, arg3);
 fn int Screen.reset_shell_mode(Screen* self) @inline => reset_shell_mode_sp(self);
 fn int Screen.extended_color_content(Screen* self, int arg1, int* arg2, int* arg3, int* arg4) @inline => extended_color_content_sp(self, arg1, arg2, arg3, arg4);
