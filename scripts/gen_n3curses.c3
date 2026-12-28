@@ -293,23 +293,37 @@ fn void extract_defines(String header_content, DString* out, HashMap{String, boo
     }
 }
 
-fn bool should_skip_extern(String stmt) {
-    String[] skips = {
-        "__", "printf", "scanf", "wchar", "wcrtomb", "mbrtowc",
-        "putwc", "getwc", "fget", "fput", "ungetwc", "vw"
+fn bool should_skip_extern(String func_name) {
+    // 1. Явные исключения из stdio.h / stdlib.h / wchar.h
+    String[] exact_skips = {
+        "tmpfile", "tmpnam", "getchar", "getchar_unlocked",
+        "getwchar", "putwchar", "open_wmemstream"
     };
-    String[] keeps = { "printw", "scanw", "wch", "wstr", "win_w" };
-
-    foreach (s : skips) {
-        if (try pos = stmt.index_of(s)) {
-            foreach (k : keeps) {
-                if (try kpos = stmt.index_of(k)) return false;
-            }
-            return true;
-        }
+    foreach (s : exact_skips) {
+        if (func_name == s) return true;
     }
+
+    // 2. Префиксы функций работы с wide-строками и файлами из libc
+    String[] prefix_skips = {
+        "wcs", "wmem", "mbs", "mbr", "wcr", "wcp",
+        "fw", "sw", "vfw", "vsw", "vw", "fget", "fput", "putwc", "getwc", "ungetwc"
+    };
+    // Исключения из правил выше, которые принадлежат ncurses (например, vwprintw, vwscanw)
+    String[] keeps = { "vwprintw", "vw_printw", "vwscanw", "vw_scanw" };
+
+    foreach (k : keeps) {
+        if (func_name == k) return false;
+    }
+    foreach (p : prefix_skips) {
+        if (func_name.starts_with(p)) return true;
+    }
+    if (func_name == "wprintf" || func_name == "wscanf" || func_name == "vwprintf" || func_name == "vwscanf") {
+        return true;
+    }
+
     return false;
 }
+
 
 fn String get_variadic_override(String func_name) {
     if (func_name == "printw") return "extern fn int printw(char* fmt, ...);";
@@ -535,6 +549,19 @@ fn void generate_macro_wrappers(HashMap{String, FuncInfo}* funcs, DString* out) 
 }
 
 extern fn int system(char* command);
+fn bool is_allowed_global_var(String var_name) {
+    String[] allowed = {
+        "curscr", "newscr", "stdscr", "ttytype",
+        "COLORS", "COLOR_PAIRS", "COLS", "ESCDELAY", "LINES", "TABSIZE",
+        "acs_map",
+        "TYPE_ALPHA", "TYPE_ALNUM", "TYPE_ENUM", "TYPE_INTEGER",
+        "TYPE_NUMERIC", "TYPE_REGEXP", "TYPE_IPV4"
+    };
+    foreach (a : allowed) {
+        if (var_name == a) return true;
+    }
+    return false;
+}
 
 fn int main(String[] args) {
     String out_dir = ".";
@@ -552,7 +579,7 @@ fn int main(String[] args) {
         io::eprintn("Error: failed to run gcc preprocessor on /usr/include/curses.h");
         return 1;
     }
-	
+
     char[]? pre_bytes = file::load_temp(tmp_pre);
     if (catch err = pre_bytes) {
         io::eprintfn("Error reading preprocessed file: %s", err);
@@ -611,7 +638,6 @@ fn int main(String[] args) {
     foreach (raw_stmt : statements) {
         String stmt = normalize_ws(raw_stmt);
         if (!stmt.starts_with("extern ")) continue;
-        if (should_skip_extern(stmt)) continue;
 
         String body = stmt[7 ..].trim();
 
@@ -631,6 +657,7 @@ fn int main(String[] args) {
                 String raw_ret = before_paren[0 .. name_start - 1].trim();
 
                 if (func_name.starts_with("_") || seen.has_key(func_name)) continue;
+				if (should_skip_extern(func_name)) continue;
                 seen.set(func_name, true);
                 count++;
 
@@ -661,6 +688,7 @@ fn int main(String[] args) {
             if (name_start == 0 || name_start == name_end) continue;
 
             String var_name = body[name_start .. name_end - 1];
+			if (!is_allowed_global_var(var_name)) continue;
             String raw_type = body[0 .. name_start - 1].trim();
 
             if (var_name.starts_with("_") || seen.has_key(var_name)) continue;
